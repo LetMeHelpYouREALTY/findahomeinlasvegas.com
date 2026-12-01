@@ -14,18 +14,14 @@ const REALTY_PAGES = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
-  const lastModified = new Date();
-
   return [
     {
       url: siteUrl,
-      lastModified,
       changeFrequency: "weekly",
       priority: 1,
     },
     ...REALTY_PAGES.map((path) => ({
       url: `${siteUrl}${path}`,
-      lastModified,
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
