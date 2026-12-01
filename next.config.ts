@@ -19,6 +19,10 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // Old WordPress home page address still crawled by Google (404 in Search Console).
+  async redirects() {
+    return [{ source: "/home", destination: "/", permanent: true }];
+  },
   async headers() {
     return [
       {
